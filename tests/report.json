@@ -1,0 +1,405 @@
+{
+  "checked_at": "2026-12-21T00:39:31.803263+09:00",
+  "url": "https://koreansumilim.github.io/seller-tool-hub/",
+  "passed": 65,
+  "failed": 0,
+  "total": 65,
+  "errors": {
+    "console": [],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+  },
+  "results": [
+    {
+      "id": "static.lang",
+      "name": "<html lang=\"en\">",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "static.title",
+      "name": "English title names the site and 2026",
+      "ok": true,
+      "detail": "SellerStack Lab — Best AI &amp; SaaS Tools for Etsy, Shopify &amp; Creator Sellers (2026)"
+    },
+    {
+      "id": "static.description",
+      "name": "meta description 120–320 chars with key tools",
+      "ok": true,
+      "detail": "270 chars"
+    },
+    {
+      "id": "static.keywords",
+      "name": "meta keywords present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "static.canonical",
+      "name": "canonical = deploy URL",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "static.gsc",
+      "name": "google-site-verification meta tag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "static.og",
+      "name": "OG title/description/url/image 1200x630",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "static.twitter",
+      "name": "Twitter card summary_large_image + image",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "static.robots",
+      "name": "robots.txt allows all + sitemap",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "static.sitemap",
+      "name": "sitemap.xml has the deploy URL + lastmod 2026-12-21",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "static.nojekyll",
+      "name": ".nojekyll exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "jsonld.faq",
+      "name": "FAQPage JSON-LD with 10 Q&A",
+      "ok": true,
+      "detail": "10"
+    },
+    {
+      "id": "jsonld.itemlist",
+      "name": "ItemList JSON-LD with 6 tools in order",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "faq.count",
+      "name": "On-page FAQ has 10 items",
+      "ok": true,
+      "detail": "10"
+    },
+    {
+      "id": "faq.match.ld",
+      "name": "On-page FAQ questions and answers match FAQPage JSON-LD verbatim",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "config.keys",
+      "name": "config.js defines 6 affiliate link fields",
+      "ok": true,
+      "detail": "['kittl', 'shopify', 'printify', 'printful', 'everbee', 'beehiiv']"
+    },
+    {
+      "id": "config.defaults",
+      "name": "Default URLs = official tool sites; applyUrl = each affiliate program page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "config.tracked",
+      "name": "All 6 start with tracked:false until the user pastes tracking URLs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "aff.count",
+      "name": "CTAs: 6 in table + 6 in reviews = 12 data-aff links (before quiz)",
+      "ok": true,
+      "detail": "12"
+    },
+    {
+      "id": "aff.hrefs",
+      "name": "Every data-aff href equals its config url",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "aff.rel.untracked",
+      "name": "tracked:false → rel=\"noopener\" (no sponsored claim yet)",
+      "ok": true,
+      "detail": "['noopener']"
+    },
+    {
+      "id": "aff.target",
+      "name": "All affiliate CTAs open in a new tab",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "aff.coverage",
+      "name": "All 6 tools have CTAs in both table and reviews",
+      "ok": true,
+      "detail": "['beehiiv', 'everbee', 'kittl', 'printful', 'printify', 'shopify']"
+    },
+    {
+      "id": "aff.swap.kittl",
+      "name": "Swap test: tracked:true switches Kittl CTAs to the new URL with rel=\"sponsored noopener\"",
+      "ok": true,
+      "detail": "[['https://track.example.com/k?aff=sellerstack', 'sponsored noopener', 'true'], ['https://track.example.com/k?aff=sellerstack', 'sponsored noopener', 'true']]"
+    },
+    {
+      "id": "aff.swap.other",
+      "name": "Swap test: other tools stay unchanged (noopener, original URL)",
+      "ok": true,
+      "detail": "['https://printify.com/', 'noopener', 'false']"
+    },
+    {
+      "id": "aff.restore",
+      "name": "Reload restores default Kittl URL + rel noopener",
+      "ok": true,
+      "detail": "['https://www.kittl.com/', 'noopener']"
+    },
+    {
+      "id": "lp.active",
+      "name": "ListingPull banner active and visible",
+      "ok": true,
+      "detail": "active"
+    },
+    {
+      "id": "lp.href",
+      "name": "ListingPull CTA → Gumroad $9.99 product, new tab, rel noopener sponsored",
+      "ok": true,
+      "detail": "https://standby76.gumroad.com/l/listingpull-pro"
+    },
+    {
+      "id": "lp.copy",
+      "name": "ListingPull price/label/copy/chips match the brief",
+      "ok": true,
+      "detail": "Get ListingPull Pro ($9.99) ↗"
+    },
+    {
+      "id": "lp.note",
+      "name": "ListingPull note (one-time, lifetime)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "lp.toggle",
+      "name": "enabled:false hides the banner; enabled:true brings it back",
+      "ok": true,
+      "detail": "{'off': {'state': 'off', 'hidden': True}, 'on': {'state': 'active', 'hidden': False}}"
+    },
+    {
+      "id": "cross.etsy",
+      "name": "Cross-link to the Etsy Fee & Profit Calculator (2 places)",
+      "ok": true,
+      "detail": "[['etsyCalc', 'https://koreansumilim.github.io/etsy-profit-calculator/'], ['etsyCalc', 'https://koreansumilim.github.io/etsy-profit-calculator/'], ['rootPortal', 'https://koreansumilim.github.io/']]"
+    },
+    {
+      "id": "cross.portal",
+      "name": "Cross-link to the root portal (koreansumilim.github.io)",
+      "ok": true,
+      "detail": "[['etsyCalc', 'https://koreansumilim.github.io/etsy-profit-calculator/'], ['etsyCalc', 'https://koreansumilim.github.io/etsy-profit-calculator/'], ['rootPortal', 'https://koreansumilim.github.io/']]"
+    },
+    {
+      "id": "table.rows",
+      "name": "Comparison table has 6 rows in tool order",
+      "ok": true,
+      "detail": "['kittl', 'shopify', 'printify', 'printful', 'everbee', 'beehiiv']"
+    },
+    {
+      "id": "table.columns",
+      "name": "Each row has Free tier / Monthly price / Best for / Key AI feature + CTA",
+      "ok": true,
+      "detail": "['Free tier', 'Monthly price', 'Best for', 'Key AI feature', None]"
+    },
+    {
+      "id": "table.prices",
+      "name": "Monthly prices match the verified Dec 2026 prices",
+      "ok": true,
+      "detail": "{'kittl': '$19/mo $14/mo yearly · P', 'shopify': '$39/mo $29/mo yearly · B', 'printify': '$39/mo $24.99/mo yearly ', 'printful': '$24.99/mo Growth · free ', 'everbee': '$39/mo $24.99/mo yearly ', 'beehiiv': '$59/mo $49/mo yearly · L'}"
+    },
+    {
+      "id": "table.ai",
+      "name": "Every tool has a non-empty key AI feature cell",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "reviews.count",
+      "name": "6 individual review cards",
+      "ok": true,
+      "detail": "['kittl', 'shopify', 'printify', 'printful', 'everbee', 'beehiiv']"
+    },
+    {
+      "id": "reviews.structure",
+      "name": "Each review has ≥3 pros, ≥3 cons, a score, a source link and a matching CTA",
+      "ok": true,
+      "detail": "[('kittl', 3, 3), ('shopify', 3, 3), ('printify', 3, 3), ('printful', 3, 3), ('everbee', 3, 3), ('beehiiv', 3, 3)]"
+    },
+    {
+      "id": "reviews.names",
+      "name": "Review headings show the exact tool names",
+      "ok": true,
+      "detail": "['Kittl', 'Shopify', 'Printify', 'Printful', 'EverBee', 'beehiiv']"
+    },
+    {
+      "id": "disclosure.bar",
+      "name": "Top bar states \"This page may contain affiliate links\" with a link to the full disclosure",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "disclosure.section",
+      "name": "Methodology section carries the FTC affiliate disclosure",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "disclosure.footer",
+      "name": "Footer repeats the affiliate disclosure",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "finder.initial",
+      "name": "Before answering: Q2 disabled, result hidden, 9 options, none pressed",
+      "ok": true,
+      "detail": "{'q2disabled': True, 'resultHidden': True, 'opts': 9, 'pressed': 0}"
+    },
+    {
+      "id": "finder.q1",
+      "name": "Answering Q1 enables Q2 and keeps the result hidden until Q2 is answered",
+      "ok": true,
+      "detail": "{'q2disabled': False, 'resultHidden': True, 'p1': 1, 'val': 'etsy-pod'}"
+    },
+    {
+      "id": "finder.result",
+      "name": "Q1 Etsy POD + Q2 Design & branding → result shown with Kittl/Printify/EverBee",
+      "ok": true,
+      "detail": "Etsy POD · Design & branding first"
+    },
+    {
+      "id": "finder.badges",
+      "name": "Stack items carry Best match / Strong second / Nice add-on badges",
+      "ok": true,
+      "detail": "['Best match', 'Strong second', 'Nice add-on']"
+    },
+    {
+      "id": "finder.links",
+      "name": "Finder CTAs use config URLs with rel noopener; review links jump to each review",
+      "ok": true,
+      "detail": "[['kittl', 'https://www.kittl.com/', 'noopener']]"
+    },
+    {
+      "id": "finder.all20",
+      "name": "All 20 answer combinations produce the expected 3-tool stack and title",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "finder.change.q1",
+      "name": "Changing Q1 re-renders the result for the new seller type (single pressed per group)",
+      "ok": true,
+      "detail": "{'title': 'Shopify store · Email & audience first', 'p1': ['shopify'], 'p2': ['audience']}"
+    },
+    {
+      "id": "finder.reset",
+      "name": "Start over clears both answers, disables Q2 and hides the result",
+      "ok": true,
+      "detail": "{'q2disabled': True, 'resultHidden': True, 'pressed': 0, 'stacks': 0}"
+    },
+    {
+      "id": "layout.desktop",
+      "name": "Desktop 1280 (initial): no horizontal overflow",
+      "ok": true,
+      "detail": "{'sw': 1280, 'bw': 1280, 'win': 1280, 'offenders': []}"
+    },
+    {
+      "id": "layout.desktop.finder",
+      "name": "Desktop 1280 (finder result): no horizontal overflow",
+      "ok": true,
+      "detail": "{'sw': 1280, 'bw': 1280, 'win': 1280, 'offenders': []}"
+    },
+    {
+      "id": "layout.desktop.faq",
+      "name": "Desktop 1280 (FAQ all open): no horizontal overflow",
+      "ok": true,
+      "detail": "{'sw': 1280, 'bw': 1280, 'win': 1280, 'offenders': []}"
+    },
+    {
+      "id": "layout.mobile",
+      "name": "Mobile 390 (initial): no horizontal overflow",
+      "ok": true,
+      "detail": "{'sw': 390, 'bw': 390, 'win': 390, 'offenders': []}"
+    },
+    {
+      "id": "layout.mobile.table",
+      "name": "Mobile: comparison table becomes stacked cards with data-label headings",
+      "ok": true,
+      "detail": "{'thead': 'none', 'tr': 'block', 'before': '\"Best for\"', 'label': 'Best for'}"
+    },
+    {
+      "id": "layout.mobile.finder",
+      "name": "Mobile 390 (finder result): no horizontal overflow",
+      "ok": true,
+      "detail": "{'sw': 390, 'bw': 390, 'win': 390, 'offenders': []}"
+    },
+    {
+      "id": "layout.mobile.targets",
+      "name": "Mobile: key controls are at least 40px tall",
+      "ok": true,
+      "detail": "[['#quiz .opt', 9, 64], ['.stack-item .btn', 3, 40], ['.btn-primary', 1, 44], ['#listingpull-cta', 1, 44]]"
+    },
+    {
+      "id": "layout.mobile.faq",
+      "name": "Mobile 390 (FAQ all open): no horizontal overflow",
+      "ok": true,
+      "detail": "{'sw': 390, 'bw': 390, 'win': 390, 'offenders': []}"
+    },
+    {
+      "id": "preview.og",
+      "name": "previews/og.png generated at 1200×630",
+      "ok": true,
+      "detail": "(1200, 630) 153569b"
+    },
+    {
+      "id": "stability.console",
+      "name": "0 console errors (desktop + mobile)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "stability.pageerror",
+      "name": "0 uncaught page errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "stability.failed",
+      "name": "0 failed resource requests",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "stability.external",
+      "name": "0 external network requests (100% self-contained)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "preview.files",
+      "name": "All preview screenshots saved",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}
