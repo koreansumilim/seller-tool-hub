@@ -10,7 +10,7 @@
    ========================================================================== */
 window.SELLERSTACK_CONFIG = {
   siteUrl: 'https://koreansumilim.github.io/seller-tool-hub/',
-  updated: '2026-12-21',
+  updated: '2026-12-22',
 
   /* ---- 6 affiliate link fields ------------------------------------------ */
   affiliateLinks: {
@@ -40,9 +40,10 @@ window.SELLERSTACK_CONFIG = {
     },
     everbee: {
       name: 'EverBee',
-      url: 'https://www.everbee.io/',
-      applyUrl: 'https://everbee.getrewardful.com/signup?campaign=everbee-affiliate',
-      tracked: false
+      /* Friends of EverBee (Rewardful) — 30% recurring, 12 months. Personal link. */
+      url: 'https://www.everbee.io/?via=sumi',
+      applyUrl: 'https://everbee.getrewardful.com/signup',
+      tracked: true
     },
     beehiiv: {
       name: 'beehiiv',

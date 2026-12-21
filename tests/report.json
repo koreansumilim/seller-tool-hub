@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-12-21T00:39:31.803263+09:00",
+  "checked_at": "2026-12-22T08:37:17.770651+09:00",
   "url": "https://koreansumilim.github.io/seller-tool-hub/",
-  "passed": 65,
+  "passed": 67,
   "failed": 0,
-  "total": 65,
+  "total": 67,
   "errors": {
     "console": [],
     "pageerror": [],
@@ -67,7 +67,7 @@
     },
     {
       "id": "static.sitemap",
-      "name": "sitemap.xml has the deploy URL + lastmod 2026-12-21",
+      "name": "sitemap.xml has the deploy URL + lastmod 2026-12-22",
       "ok": true,
       "detail": ""
     },
@@ -109,15 +109,21 @@
     },
     {
       "id": "config.defaults",
-      "name": "Default URLs = official tool sites; applyUrl = each affiliate program page",
+      "name": "Urls = official tool sites except the live EverBee tracking link; applyUrl = each affiliate program page",
       "ok": true,
-      "detail": ""
+      "detail": "[]"
     },
     {
       "id": "config.tracked",
-      "name": "All 6 start with tracked:false until the user pastes tracking URLs",
+      "name": "Only EverBee has tracked:true (Rewardful link live); the other 5 stay tracked:false",
       "ok": true,
-      "detail": ""
+      "detail": "{'kittl': False, 'shopify': False, 'printify': False, 'printful': False, 'everbee': True, 'beehiiv': False}"
+    },
+    {
+      "id": "config.everbee.link",
+      "name": "EverBee tracking link is the issued Rewardful personal link (?via=sumi)",
+      "ok": true,
+      "detail": "https://www.everbee.io/?via=sumi"
     },
     {
       "id": "aff.count",
@@ -127,15 +133,21 @@
     },
     {
       "id": "aff.hrefs",
-      "name": "Every data-aff href equals its config url",
+      "name": "Every data-aff href equals its config url (EverBee = tracking link)",
       "ok": true,
       "detail": "[]"
     },
     {
-      "id": "aff.rel.untracked",
-      "name": "tracked:false → rel=\"noopener\" (no sponsored claim yet)",
+      "id": "aff.rel",
+      "name": "EverBee CTAs carry rel=\"sponsored noopener\"; the untracked 5 keep rel=\"noopener\"",
       "ok": true,
-      "detail": "['noopener']"
+      "detail": "[('beehiiv', 'noopener'), ('everbee', 'sponsored noopener'), ('kittl', 'noopener'), ('printful', 'noopener'), ('printify', 'noopener'), ('shopify', 'noopener')]"
+    },
+    {
+      "id": "aff.everbee.exact",
+      "name": "Both EverBee CTAs (table + review) point at https://www.everbee.io/?via=sumi",
+      "ok": true,
+      "detail": "[{'id': 'everbee', 'href': 'https://www.everbee.io/?via=sumi', 'rel': 'sponsored noopener', 'target': '_blank'}, {'id': 'everbee', 'href': 'https://www.everbee.io/?via=sumi', 'rel': 'sponsored noopener', 'target': '_blank'}]"
     },
     {
       "id": "aff.target",
@@ -295,7 +307,7 @@
     },
     {
       "id": "finder.links",
-      "name": "Finder CTAs use config URLs with rel noopener; review links jump to each review",
+      "name": "Finder CTAs use config URLs with the right rel; review links jump to each review",
       "ok": true,
       "detail": "[['kittl', 'https://www.kittl.com/', 'noopener']]"
     },

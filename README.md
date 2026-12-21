@@ -17,7 +17,13 @@ English B2B / seller AI & SaaS comparison portal, 100% static (HTML/CSS/JS, zero
 | `tests/verify.py` | 65-check local Playwright suite (also writes `tests/report.json`) |
 | `RESEARCH-affiliates.md` | Verified 2026 affiliate-program terms for South Korea individuals |
 
-## Paste the affiliate tracking links in 10 seconds
+## Affiliate links: what is live
+
+**EverBee is live** — Friends of EverBee (Rewardful), joined 2026-12-22: **30% recurring for 12 months**, 180-day cookie, paid monthly by PayPal to `standb2me@naver.com`. Personal tracking link: `https://www.everbee.io/?via=sumi`. Its config entry has `tracked: true`, so all three EverBee CTA spots (comparison table, review card, Find My Stack result) point at that link with `rel="sponsored noopener"`.
+
+The other 5 programmes still have `tracked: false` and point at the tool's own site — no affiliate claim is made for them.
+
+## Add another tracking link in 10 seconds
 
 Open `config.js`:
 
@@ -27,7 +33,7 @@ affiliateLinks: {
   shopify:  { url: 'https://www.shopify.com/',  applyUrl: 'https://www.shopify.com/affiliates',           tracked: false },
   printify: { url: 'https://printify.com/',     applyUrl: 'https://printify.com/affiliate/',              tracked: false },
   printful: { url: 'https://www.printful.com/', applyUrl: 'https://www.printful.com/affiliates',         tracked: false },
-  everbee:  { url: 'https://www.everbee.io/',   applyUrl: 'https://everbee.getrewardful.com/signup?campaign=everbee-affiliate', tracked: false },
+  everbee:  { url: 'https://www.everbee.io/?via=sumi', applyUrl: 'https://everbee.getrewardful.com/signup', tracked: true },
   beehiiv:  { url: 'https://www.beehiiv.com/',  applyUrl: 'https://www.beehiiv.com/partners',             tracked: false }
 }
 ```

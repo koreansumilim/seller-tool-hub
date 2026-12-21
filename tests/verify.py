@@ -65,9 +65,18 @@ APPLY_URLS = {
     "shopify": "https://www.shopify.com/affiliates",
     "printify": "https://printify.com/affiliate/",
     "printful": "https://www.printful.com/affiliates",
-    "everbee": "https://everbee.getrewardful.com/signup?campaign=everbee-affiliate",
+    "everbee": "https://everbee.getrewardful.com/signup",
     "beehiiv": "https://www.beehiiv.com/partners",
 }
+# Live affiliate tracking links (Rewardful/Friends of EverBee, joined 2026-12-22).
+# EverBee is the only programme switched on so far; the rest still point at the
+# tool's own site until their tracking links arrive.
+AFFIL_URLS = {
+    "everbee": "https://www.everbee.io/?via=sumi",
+}
+TRACKED = set(AFFIL_URLS)
+EXPECTED_URLS = dict(OFFICIAL_URLS, **AFFIL_URLS)
+REL = {t: ("sponsored noopener" if t in TRACKED else "noopener") for t in TOOLS}
 Q1 = ["etsy-pod", "digital", "creator", "shopify"]
 Q2 = ["design", "fulfill", "research", "store", "audience"]
 Q1_LABELS = {
@@ -258,8 +267,8 @@ def main():
     check("static.robots", "robots.txt allows all + sitemap", "User-agent: *" in robots and "Allow: /" in robots and f"Sitemap: {DEPLOY_URL}sitemap.xml" in robots)
 
     sm = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
-    check("static.sitemap", "sitemap.xml has the deploy URL + lastmod 2026-12-21",
-          f"<loc>{DEPLOY_URL}</loc>" in sm and "<lastmod>2026-12-21</lastmod>" in sm and sm.count("<url>") == 1)
+    check("static.sitemap", "sitemap.xml has the deploy URL + lastmod 2026-12-22",
+          f"<loc>{DEPLOY_URL}</loc>" in sm and "<lastmod>2026-12-22</lastmod>" in sm and sm.count("<url>") == 1)
     check("static.nojekyll", ".nojekyll exists", os.path.exists(os.path.join(ROOT, ".nojekyll")))
 
     # JSON-LD blocks
@@ -303,20 +312,30 @@ def main():
         cfg = page.evaluate("() => window.SELLERSTACK_CONFIG")
         al = cfg.get("affiliateLinks", {})
         check("config.keys", "config.js defines 6 affiliate link fields", list(al.keys()) == TOOLS, list(al.keys()))
-        ok_urls = all(al[t].get("url") == OFFICIAL_URLS[t] for t in TOOLS)
+        ok_urls = all(al[t].get("url") == EXPECTED_URLS[t] for t in TOOLS)
         ok_apply = all(al[t].get("applyUrl") == APPLY_URLS[t] for t in TOOLS)
-        check("config.defaults", "Default URLs = official tool sites; applyUrl = each affiliate program page", ok_urls and ok_apply)
-        check("config.tracked", "All 6 start with tracked:false until the user pastes tracking URLs", all(al[t].get("tracked") is False for t in TOOLS))
+        check("config.defaults", "Urls = official tool sites except the live EverBee tracking link; applyUrl = each affiliate program page", ok_urls and ok_apply,
+              [(t, al[t].get("url")) for t in TOOLS if al[t].get("url") != EXPECTED_URLS[t]] or [(t, al[t].get("applyUrl")) for t in TOOLS if al[t].get("applyUrl") != APPLY_URLS[t]])
+        check("config.tracked", "Only EverBee has tracked:true (Rewardful link live); the other 5 stay tracked:false",
+              all((al[t].get("tracked") is True) == (t in TRACKED) for t in TOOLS),
+              {t: al[t].get("tracked") for t in TOOLS})
+        check("config.everbee.link", "EverBee tracking link is the issued Rewardful personal link (?via=sumi)",
+              al["everbee"].get("url") == "https://www.everbee.io/?via=sumi", al["everbee"].get("url"))
 
         aff_nodes = page.evaluate("""() => Array.from(document.querySelectorAll('a[data-aff]')).map(a => ({
             id: a.getAttribute('data-aff'), href: a.getAttribute('href'), rel: a.getAttribute('rel'), target: a.getAttribute('target')
         }))""")
         check("aff.count", "CTAs: 6 in table + 6 in reviews = 12 data-aff links (before quiz)", len(aff_nodes) == 12, len(aff_nodes))
-        check("aff.hrefs", "Every data-aff href equals its config url",
-              all(n["href"] == OFFICIAL_URLS[n["id"]] for n in aff_nodes),
-              [(n["id"], n["href"]) for n in aff_nodes if n["href"] != OFFICIAL_URLS[n["id"]]][:3])
-        check("aff.rel.untracked", "tracked:false → rel=\"noopener\" (no sponsored claim yet)",
-              all(n["rel"] == "noopener" for n in aff_nodes), sorted({n["rel"] for n in aff_nodes}))
+        check("aff.hrefs", "Every data-aff href equals its config url (EverBee = tracking link)",
+              all(n["href"] == EXPECTED_URLS[n["id"]] for n in aff_nodes),
+              [(n["id"], n["href"]) for n in aff_nodes if n["href"] != EXPECTED_URLS[n["id"]]][:3])
+        check("aff.rel", "EverBee CTAs carry rel=\"sponsored noopener\"; the untracked 5 keep rel=\"noopener\"",
+              all(n["rel"] == REL[n["id"]] for n in aff_nodes),
+              sorted({(n["id"], n["rel"]) for n in aff_nodes}))
+        everbee_nodes = [n for n in aff_nodes if n["id"] == "everbee"]
+        check("aff.everbee.exact", "Both EverBee CTAs (table + review) point at https://www.everbee.io/?via=sumi",
+              len(everbee_nodes) == 2 and all(n["href"] == "https://www.everbee.io/?via=sumi" and n["rel"] == "sponsored noopener" and n["target"] == "_blank" for n in everbee_nodes),
+              everbee_nodes)
         check("aff.target", "All affiliate CTAs open in a new tab", all(n["target"] == "_blank" for n in aff_nodes))
         ids_covered = sorted({n["id"] for n in aff_nodes})
         check("aff.coverage", "All 6 tools have CTAs in both table and reviews",
@@ -471,8 +490,8 @@ def main():
               and res["tools"] == ["kittl", "printify", "everbee"] and res["top"] == "kittl", res["title"])
         check("finder.badges", "Stack items carry Best match / Strong second / Nice add-on badges",
               res["badges"] == ["Best match", "Strong second", "Nice add-on"], res["badges"])
-        check("finder.links", "Finder CTAs use config URLs with rel noopener; review links jump to each review",
-              all(t in TOOLS and h == OFFICIAL_URLS[t] and rel == "noopener" for t, h, rel in res["links"])
+        check("finder.links", "Finder CTAs use config URLs with the right rel; review links jump to each review",
+              all(t in TOOLS and h == EXPECTED_URLS[t] and rel == REL[t] for t, h, rel in res["links"])
               and len(res["links"]) == 3 and res["reviewLinks"] == ["#review-kittl", "#review-printify", "#review-everbee"]
               and res["reset"], res["links"][:1])
 
